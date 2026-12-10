@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="UtsavPass — Digital Wedding Passes & Designer Invitation Studio" />
+  <title>UtsavPass — Luxury Wedding Invitation Designer & VIP Pass Generator</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Custom styles -->
+  <style>
+    :root {
+      --obsidian-0: #09090B;
+      --obsidian-900: #0F0F14;
+      --royal-champagne-300: #D4AF37;
+      --royal-champagne-500: #C99B2E;
+      --emerald-500: #10B981;
+      --rose-500: #DC2626;
+      --amber-500: #F59E0B;
+    }
+
+    .font-display { font-family: 'Poppins', sans-serif; }
+    .font-body { font-family: 'Inter', sans-serif; }
+
+    .text-obsidian { color: var(--obsidian-0); }
+    .bg-obsidian { background: var(--obsidian-0); }
+    .bg-royal-champagne { background: var(--royal-champagne-300); color: #000; }
+    .text-royal-champagne { color: var(--royal-champagne-300); }
+    .text-royal-champagne-500 { color: var(--royal-champagne-500); }
+    .text-emerald-500 { color: var(--emerald-500); }
+    .text-rose-500 { color: var(--rose-500); }
+    .text-amber-500 { color: var(--amber-500); }
+
+    /* Glassmorphism */
+    .glass-card { 
+      background: rgba(9, 9, 11, 0.8); 
+      backdrop-filter: blur(12px); 
+      -webkit-backdrop-filter: blur(12px); 
+      border: 1px solid rgba(212, 175, 55, 0.2); 
+    }
+    .glass-card-light { 
+      background: rgba(255, 255, 255, 0.1); 
+      backdrop-filter: blur(10px); 
+      border: 1px solid rgba(212, 175, 55, 0.3); 
+    }
+
+    /* Theme attributes set via JS */
+    .theme-royal-gold { --bg: #09090B; --accent: #D4AF37; --border: #8B7355; }
+    .theme-emerald-ivory { --bg: #F0FDF4; --accent: #10B981; --border: #84CC16; }
+    .theme-crimson-velvet { --bg: #2D0D15; --accent: #DC2626; --border: #A855F6; }
+
+    /* Focus styles */
+    *:focus-visible {
+      outline: 2px solid var(--royal-champagne-300);
+      outline-offset: 2px;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--obsidian-900);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--royal-champagne-500);
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="obsidian-bg min-h-screen">
+
+  <!-- Top navigation -->
+  <nav class="fixed top-0 left-0 right-0 z-50 backdrop-blur-lg bg-black/60 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#" class="text-2xl font-bold tracking-wider text-royal-champagne-300">UtsavPass</a>
+      <div class="hidden md:flex space-x-8">
+        <a href="#designer" class="text-white/60 hover:text-royal-champagne-300 transition-colors text-sm font-medium">Designer Studio</a>
+        <a href="#guest-pass" class="text-white/60 hover:text-royal-champagne-300 transition-colors text-sm font-medium">Guest Pass</a>
+        <a href="#host-gate" class="text-white/60 hover:text-royal-champagne-300 transition-colors text-sm font-medium">Host Gate</a>
+      </div>
+      <button class="md:hidden text-royal-champagne-300 font-medium hover:text-white transition-colors" id="menuBtn">☰</button>
+    </div>
+  </nav>
+
+  <!-- Main content -->
+  <div class="relative pt-20">
+
+    <!-- Landing Section -->
+    <section id="landing" class="max-w-7xl mx-auto px-6 py-12">
+      <div class="text-center">
+        <h1 class="text-5xl md:text-7xl font-bold tracking-tight mb-6 obsidian">
+          UtsavPass — Digital Wedding Passes<br />
+          &amp; Designer Invitation Studio
+        </h1>
+        <p class="text-royal-champagne-300 text-lg md:text-xl opacity-70 mb-12 max-w-2xl mx-auto">
+          Luxury wedding & event invitation designer and digital VIP pass generator for the modern Indian celebration.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 pt-12">
+          <div>
+            <h2 class="text-2xl font-semibold text-white mb-4">Grand Indian Weddings</h2>
+            <p class="text-white/60 text-base mb-6">
+              Create stunning digital invitations that capture the grandeur of traditional Indian weddings. From royal gold accents to intricate borders, every detail is designed to impress.
+            </p>
+            <ul class="list-disc list-inside text-white/60 space-y-2">
+              <li>Royal champagne-gold accents on obsidian backgrounds</li>
+              <li>Traditional Indian motifs and decorative borders</li>
+              <li>Custom couple monogram initials</li>
+              <li>Multilingual text support</li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="text-2xl font-semibold text-white mb-4">Convention Venues</h2>
+            <p class="text-white/60 text-base mb-6">
+              Design for venues like MRC Convention, Kurnool with live demo integration. Showcase your event pass with venue-specific branding and QR check-in capabilities.
+            </p>
+            <ul class="list-disc list-inside text-white/60 space-y-2">
+              <li>Live venue link integration (Google Maps)</li>
+              <li>QR code check-in at the gate</li>
+              <li>Headcount and RSVP analytics</li>
+              <li>Dietary preference filtering</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mt-16 px-6 pb-6 bg-white/5 backdrop-blur-md rounded-xl border border-white/10 max-w-2xl mx-auto">
+          <h3 class="text-white mb-4 text-lg">Live Demo</h3>
+          <p class="text-white/60 mb-6">Preview your invitation with real venue data:</p>
+          
+          <div class="space-y-3">
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="radio" name="demo-option" value="mrc" id="demoMrc" checked 
+                class="w-4 h-4 rounded bg-royal-champagne-300 border-2 border-black focus:outline-none focus:ring-2 focus:ring-royal-champagne-300"
+              />
+              <span class="text-white/70" id="demoMrcText">MRC Convention, Kurnool</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="radio" name="demo-option" value="kurnool" id="demoKurnool" 
+                class="w-4 h-4 rounded bg-royal-champagne-300 border-2 border-black focus:outline-none focus:ring-2 focus:ring-royal-champagne-300"
+              />
+              <span class="text-white/70" id="demoKurnoolText">Kurnool Convention Centre</span>
+            </label>
+          </div>
+
+          <button id="openDesignerBtn" class="mt-4 w-full py-3 px-4 bg-royal-champagne-300 text-black font-medium rounded-lg hover:bg-royal-champagne-300/90 transition-colors text-sm">
+            Open Designer Studio
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Designer Studio Section -->
+    <section id="designer" class="hidden max-w-7xl mx-auto px-6 py-12">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+        <!-- Left Panel Controls -->
+        <div class="space-y-4">
+          <h2 class="text-xl font-semibold text-white mb-4 border-b border-white/10 pb-2">Design Controls</h2>
+
+          <div>
+            <label class="text-sm text-white/60 mb-2 block">Bride Name</label>
+            <input type="text" id="brideName" placeholder="Bride's full name" 
+              class="w-full py-3 px-4 bg-opacity-50 bg-black/50 border border-white/10 rounded-lg text-white placeholder-white/40 focus:outline-none focus:border-royal-champagne-300"
+            />
+          </div>
+
+          <div>
+            <label class="text-sm text-white/60 mb-2 block">Groom Name</label>
+            <input type="text" id="groomName" placeholder="Groom's full name" 
+              class="w-full py-3 px-4 bg-opacity-50 bg-black/50 border border-white/10 rounded-lg text-white placeholder-white/40 focus:outline-none focus:border-royal-champagne-300"
+            />
+          </div>
+
+          <div>
+            <label class="text-sm text-white/60 mb-2 block">Event Title</label>
+            <select id="eventTitle" 
+              class="w-full py-3 px-4 bg-opacity-50 bg-black/50 border border-white/10 rounded-lg text-white focus:outline-none focus:border-royal-champagne-300"
+            >
+              <option value="Wedding">Wedding</option>
+              <option value="Reception">Reception</option>
+              <option value="Sangeet">Sangeet</option>
+              <option value="Mehendi">Mehendi</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4 mb-4">
+            <div>
+              <label class="text-sm text-white/60 mb-2 block">Date</label>
+              <input type="date" id="eventDate" 
+                class="w-full py-3 px-4 bg-opacity-50 bg-black/50 border border-white/10 rounded-lg text-white focus:outline-none focus:border-royal-champagne-300"
+              />
+            </div>
+            <div>
+              <label class="text-sm text-white/60 mb-2 block">Time</label>
+              <input type="time" id="eventTime" 
+                class="w-full py-3 px-4 bg-opacity-50 bg-black/50 border border-white/10 rounded-lg text-white focus:outline-none focus:border-royal-champagne-300"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label class="text-sm text-white/60 mb-2 block">Venue Name</label>
+            <input type="text" id="venueName" placeholder="e.g., MRC Convention, Kurnool" 
+              class="w-full py-3 px-4 bg-opacity-50 bg-black/50 border border-white/10 rounded-lg text-white placeholder-white/40 focus:outline-none focus:border-royal-champagne-300"
+            />
+          </div>
+
+          <div>
+            <label class="text-sm text-white/60 mb-2 block">Google Maps Link</label>
+            <input type="url" id="venueLink" placeholder="https://maps.google.com/..." 
+              class="w-full py-3 px-4 bg-opacity-50 bg-black/50 border border-white/10 rounded-lg text-white placeholder-white/40 focus:outline-none focus:border-royal-champagne-300"
+            />
+          </div>
+
+          <div>
+            <label class="text-sm text-white/60 mb-2 block">Dress Code</label>
+            <input type="text" id="dressCode" placeholder="Black Tie / Traditional / Fusion" 
+              class="w-full py-3 px-4 bg-opacity-50 bg-black/50 border border-white/10 rounded-lg text-white placeholder-white/40 focus:outline-none focus:border-royal-champagne-300"
+            />
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 mb-4">
+            <label class="text-sm text-white/60 mb-4 block">Theme Preset</label>
+            <div id="themeBtns" class="grid grid-cols-3 gap-2">
+              <button data-theme="royal-gold" class="w-full rounded-lg p-2 flex flex-col items-center gap-1 theme-royal-gold" onclick="setTheme(this)">Royal Gold & Obsidian</button>
+              <button data-theme="emerald-ivory" class="w-full rounded-lg p-2 flex flex-col items-center gap-1 theme-emerald-ivory" onclick="setTheme(this)">Emerald & Ivory</button>
+              <button data-theme="crimson-velvet" class="w-full rounded-lg p-2 flex flex-col items-center gap-1 theme-crimson-velvet" onclick="setTheme(this)">Crimson Velvet</button>
+            </div>
+          </div>
+
+          <div>
+            <label class="text-sm text-white/60 mb-2 block">Border Style</label>
+            <select id="borderStyle" 
+              class="w-full py-3 px-4 bg-opacity-50 bg-black/50 border border-white/10 rounded-lg text-white focus:outline-none focus:border-royal-champagne-300"
+            >
+              <option value="ornate">Ornate Gold</option>
+              <option value="floral">Floral Vine</option>
+              <option value="geometric">Geometric</option>
+              <option value="minimal">Minimalist</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="text-sm text-white/60 mb-2 block">Monogram Initials</label>
+            <input type="text" id="monogramInitials" placeholder="e.g., AB" 
+              class="w-full py-3 px-4 bg-opacity-50 bg-black/50 border border-white/10 rounded-lg text-white placeholder-white/40 focus:outline-none focus:border-royal-champagne-300"
+            />
+          </div>
+
+          <div>
+            <label class="text-sm text-white/60 mb-2 block">QR Code Link</label>
+            <input type="text" id="qrLink" placeholder="https://utsav-pass.com/pass/..." 
+              class="w-full py-3 px-4 bg-opacity-50 bg-black/50 border border-white/10 rounded-lg text-white placeholder-white/40 focus:outline-none focus:border-royal-champagne-300"
+            />
+          </div>
+
+          <div class="mb-4">
+            <label class="text-sm text-white/60 mb-2 block">Live Preview</label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" id="liveDemo" checked 
+                class="w-4 h-4 rounded bg-royal-champagne-300 border-2 border-black focus:outline-none focus:ring-2 focus:ring-royal-champagne-300"
+              />
+              <span class="text-white/70">Real-time preview</span>
+            </label>
+          </div>
+
+          <div class="pt-4 border-t border-white/10">
+            <button id="exportBtn" class="w-full py-3 px-4 bg-opacity-50 bg-black/50 border border-white/10 rounded-lg text-white hover:border-royal-champagne-300 transition-colors text-sm font-medium">
+              Print Invitation
+            </button>
+            <button id="downloadBtn" class="w-full py-3 px-4 mt-2 bg-royal-champagne-300 text-black font-medium rounded-lg hover:bg-royal-champagne-300/90 transition-colors disabled:opacity-50">
+              Download PNG
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Panel Live Preview -->
+        <div class="relative overflow-hidden">
+          <div id="preview" class="relative pt-64 pb-64 pr-8 pl-8 md:pr-12 md:pl-12">
+            <!-- Monogram area -->
+            <div class="absolute top-0 left-0 right-0 h-64 flex items-center justify-center">
+              <div class="text-center">
+                <div id="monogram" class="inline-block rounded-lg p-8 bg-white/10 opacity-50">
+                  <span id="monogramText" class="text-white/40 text-4xl">&#x1F4BD;</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Invitation card content -->
+            <div class="bg-white/5 backdrop-blur-md rounded-2xl p-8 md:p-12 border border-white/10 max-w-2xl mx-auto">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                <div>
+                  <p class="text-white/60 text-sm mb-2">Bride</p>
+                  <p class="text-2xl font-bold obsidian" id="previewBride">Bride</p>
+                </div>
+                <div>
+                  <p class="text-white/60 text-sm mb-2">Groom</p>
+                  <p class="text-2xl font-bold obsidian" id="previewGroom">Groom</p>
+                </div>
+              </div>
+
+              <div class="mt-6 pt-6 border-t border-white/10">
+                <p class="text-white/60 text-sm mb-2">Event</p>
+                <h2 class="text-2xl font-bold obsidian" id="previewEvent">Wedding</h2>
+                <p class="text-white/60" id="previewDateTime">Date • Time</p>
+                <p class="text-white/60" id="previewVenue">Venue</p>
+              </div>
+
+              <div class="mt-8 pt-8 border-t border-white/10">
+                <p class="text-white/60 text-sm mb-2">Dress Code</p>
+                <p class="text-lg font-medium" id="previewDressCode">Black Tie</p>
+              </div>
+
+              <div class="mt-8 pt-8 border-t border-white/10">
+                <p class="text-white/60 text-sm mb-2">Border</p>
+                <p class="text-lg font-medium" id="previewBorder">Ornate</p>
+              </div>
+            </div>
+
+            {/* QR Code area */}
+            <div class="absolute bottom-0 right-0 w-48 h-48 bg-opacity-80 backdrop-blur-lg bg-black/80 rounded-2xl p-4 border border-white/10 md:w-56 md:h-56">
+              <div class="relative w-full h-full">
+                <canvas id="qrCanvas" class="w-full h-full rounded-lg" />
+              </div>
+              <p class="text-white/60 text-xs mt-3 text-center">QR Code</p>
+            </div>
+          </div>
+
+          {/* Theme indicator */}
+          <div class="absolute top-6 left-6 flex gap-2">
+            <div id="themeIndicator" class="w-3 h-3 rounded-full"></div>
+            <span id="themeText" class="text-white/60 text-xs">Royal Gold</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Guest Pass Section -->
+    <section id="guest-pass" class="hidden max-w-7xl mx-auto px-6 py-12">
+      <div>
+        <h2 class="text-3xl font-bold tracking-tight obsidian mb-4">Guest & RSVP Manager</h2>
+        <p class="text-white/60">Add guests and generate their unique VIP Digital Passes</p>
+      </div>
+
+      <div class="mb-8 bg-opacity-80 backdrop-blur-lg bg-black/90 rounded-2xl p-6 border border-white/10">
+        <h3 class="text-xl font-semibold text-white mb-4">Add New Guest</h3>
+        
+        <div class="grid grid-cols-2 gap-4 mb-4">
+          <div>
+            <input type="text" id="newGuestName" placeholder="Guest's full name" 
+              class="w-full py-3 px-4 bg-opacity-50 bg-black/50 border border-white/10 rounded-lg text-white placeholder-white/40 focus:outline-none focus:border-royal-champagne-300"
+            />
+          </div>
+          <div>
+            <input type="text" id="newGuestPhone" placeholder="+91-98765-43210" 
+              class="w-full py-3 px-4 bg-opacity-50 bg-black/50 border border-white/10 rounded-lg text-white placeholder-white/40 focus:outline-none focus:border-royal-champagne-300"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 mb-4">
+          <div>
+            <select id="newGuestSide" 
+              class="w-full py-3 px-4 bg-opacity-50 bg-black/50 border border-white/10 rounded-lg text-white focus:outline-none focus:border-royal-champagne-300"
+            >
+              <option value="bride">Bride</option>
+              <option value="groom">Groom</option>
+            </select>
+          </div>
+          <div>
+            <select id="newGuestCount" 
+              class="w-full py-3 px-4 bg-opacity-50 bg-black/50 border border-white/10 rounded-lg text-white focus:outline-none focus:border-royal-champagne-300"
+            >
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-4 mb-4">
+          <div>
+            <select id="newGuestDietary" 
+              class="w-full py-3 px-4 bg-opacity-50 bg-black/50 border border-white/10 rounded-lg text-white focus:outline-none focus:border-royal-champagne-300"
+            >
+              <option value="pure-veg">Pure Veg</option>
+              <option value="non-veg">Non-Veg</option>
+              <option value="jain">Jain</option>
+            </select>
+          </div>
+        </div>
+
+        <button id="addGuestBtn" class="w-full py-3 px-4 bg-royal-champagne-300 text-black font-medium rounded-lg hover:bg-royal-champagne-300/90 transition-colors">
+          Add Guest + Add Pass
+        </button>
+      </div>
+
+      <div class="space-y-6" id="guestsList">
+        <!-- Guests will be rendered here -->
+      </div>
+    </section>
+
+    <!-- Host Gatekeeper Section -->
+    <section id="host-gate" class="hidden max-w-7xl mx-auto px-6 py-12">
+      <div>
+        <h2 class="text-3xl font-bold tracking-tight obsidian mb-4">Host Gatekeeper & Analytics</h2>
+        <p class="text-white/60">Live RSVP & Headcount summary with QR check-in simulation</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+        <div class="bg-opacity-80 backdrop-blur-lg bg-black/90 rounded-2xl p-6 border border-white/10">
+          <div class="flex items-baseline gap-2">
+            <div id="totalInvited" class="text-3xl font-bold obsidian">0</div>
+            <div class="text-white/60">Total Invited</div>
+          </div>
+        </div>
+        <div class="bg-opacity-80 backdrop-blur-lg bg-black/90 rounded-2xl p-6 border border-white/10">
+          <div class="flex items-baseline gap-2">
+            <div id="confirmedGuests" class="text-3xl font-bold text-emerald-400">0</div>
+            <div class="text-white/60">Confirmed</div>
+          </div>
+        </div>
+        <div class="bg-opacity-80 backdrop-blur-lg bg-black/90 rounded-2xl p-6 border border-white/10">
+          <div class="flex items-baseline gap-2">
+            <div id="totalHeadcount" class="text-3xl font-bold text-royal-champagne-300">0</div>
+            <div class="text-white/60">Total Headcount</div>
+          </div>
+        </div>
+        <div class="bg-opacity-80 backdrop-blur-lg bg-black/90 rounded-2xl p-6 border border-white/10">
+          <div class="flex items-baseline gap-2">
+            <div id="dietaryTotal" class="text-3xl font-bold">0</div>
+            <div class="text-white/60">Meals</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-4 mb-12">
+        <div class="bg-opacity-80 backdrop-blur-lg bg-black/90 rounded-xl p-4 border border-white/10">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded bg-emerald-500"><span class="text-xs font-bold text-black">Veg</span></div>
+            <span class="text-white/80">0</span>
+          </div>
+          <div class="w-full h-1 bg-opacity-50 bg-black/50 rounded-full mt-2 overflow-hidden"><div class="h-full bg-emerald-500 transition-width" style="width: 0%"></div></div>
+        </div>
+        <div class="bg-opacity-80 backdrop-blur-lg bg-black/90 rounded-xl p-4 border border-white/10">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded bg-rose-500"><span class="text-xs font-bold text-black">Non-Veg</span></div>
+            <span class="text-white/80">0</span>
+          </div>
+          <div class="w-full h-1 bg-opacity-50 bg-black/50 rounded-full mt-2 overflow-hidden"><div class="h-full bg-rose-500 transition-width" style="width: 0%"></div></div>
+        </div>
+        <div class="bg-opacity-80 backdrop-blur-lg bg-black/90 rounded-xl p-4 border border-white/10">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded bg-amber-500"><span class="text-xs font-bold text-black">Jain</span></div>
+            <span class="text-white/80">0</span>
+          </div>
+          <div class="w-full h-1 bg-opacity-50 bg-black/50 rounded-full mt-2 overflow-hidden"><div class="h-full bg-amber-500 transition-width" style="width: 0%"></div></div>
+        </div>
+      </div>
+
+      <div class="bg-opacity-80 backdrop-blur-lg bg-black/90 rounded-2xl p-6 border border-white/10">
+        <h3 class="text-xl font-semibold text-white mb-4">Simulate Gate Check-In</h3>
+        <p class="text-white/60 mb-4">Toggle a guest's check-in status to simulate entry at the gate:</p>
+        <div id="checkInList">
+          <!-- Check-in toggles will be rendered here -->
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- QR Code library -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.0/dist/qrcode.min.js"></script>
+
+  <!-- html2canvas library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <script>
+    // ==========================================
+    // STATE & STORAGE
+    // ==========================================
+    
+    // Designer state
+    const designerState = {
+      brideName: '',
+      groomName: '',
+      eventTitle: 'Wedding',
+      eventDate: '',
+      eventTime: '',
+      venueName: '',
+      venueLink: '',
+      dressCode: 'Black Tie',
+      themePreset: 'royal-gold',
+      borderStyle: 'ornate',
+      monogramInitials: '',
+      showLiveDemo: true
+    };
+
+    // Guests storage
+    const GUESTS_KEY = 'utsav-pass-guests';
+    let guests = JSON.parse(localStorage.getItem(GUESTS_KEY) || '[]');
+
+    // Initialize sample guests if empty
+    if (guests.length === 0) {
+      guests = [
+        {
+          id: '1',
+          name: 'Dr. Anita Sharma',
+          phone: '+91-98101-23456',
+          side: 'bride',
+          guestCount: 2,
+          dietaryPreference: 'pure-veg',
+          rsvpStatus: 'pending',
+          checkedIn: false,
+          passId: ''
+        },
+        {
+          id: '2',
+          name: 'Rahul Mehta',
+          phone: '+91-98102-34567',
+          side: 'groom',
+          guestCount: 1,
+          dietaryPreference: 'non-veg',
+          rsvpStatus: 'pending',
+          checkedIn: false,
+          passId: ''
+        },
+        {
+          id: '3',
+          name: 'Priya Singh',
+          phone: '+91-97103-45678',
+          side: 'bride',
+          guestCount: 1,
+          dietaryPreference: 'jain',
+          rsvpStatus: 'pending',
+          checkedIn: false,
+          passId: ''
+        }
+      ];
+      localStorage.setItem(GUESTS_KEY, JSON.stringify(guests));
+    }
+
+    // ==========================================
+    // NAVIGATION
+    // ==========================================
+
+    let currentSection = 'landing';
+
+    function showSection(sectionId) {
+      document.querySelectorAll('section').forEach(section => {
+        section.classList.add('hidden');
+      });
+      const section = document.getElementById(sectionId);
+      if (section) {
+        section.classList.remove('hidden');
+      }
+      currentSection = sectionId;
+      updateNav();
+    }
+
+    function updateNav() {
+      document.querySelectorAll('nav a').forEach(link => {
+        link.classList.remove('text-royal-champagne-300', 'font-medium', 'text-white/60');
+        if (link.getAttribute('href') === '#' + sectionId) {
+          link.classList.add('text-royal-champagne-300', 'font-medium');
+        } else {
+          link.classList.add('text-white/60');
+        }
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      showSection('landing');
+    });
+
+    // ==========================================
+    // THEME MANAGEMENT
+    // ==========================================
+
+    function setTheme(button) {
+      // Remove active class from all theme buttons
+      document.querySelectorAll('#themeBtns button').forEach(btn => {
+        btn.classList.remove('bg-opacity-30', 'text-white', 'hover:bg-royal-champagne-300/50', 'font-medium', 'bg-royal-champagne-300', 'text-black');
+      });
+      // Add active class to clicked button
+      button.classList.add('bg-opacity-30', 'text-white', 'hover:bg-royal-champagne-300/50', 'font-medium');
+
+      // Update theme
+      const themeMap = {
+        'royal-gold': 'theme-royal-gold',
+        'emerald-ivory': 'theme-emerald-ivory',
+        'crimson-velvet': 'theme-crimson-velvet'
+      };
+
+      const themeClass = themeMap[button.dataset.theme];
+      document.body.className = themeClass;
+      
+      // Update designer state
+      designerState.themePreset = button.dataset.theme;
+      updateThemeIndicator(button.dataset.theme);
+      updatePreview();
+    }
+
+    function updateThemeIndicator(theme) {
+      const indicators = {
+        'royal-gold': { color: '#D4AF37', text: 'Royal Gold' },
+        'emerald-ivory': { color: '#10B981', text: 'Emerald' },
+        'crimson-velvet': { color: '#DC2626', text: 'Crimson' }
+      };
+      const ind = indicators[theme];
+      document.getElementById('themeIndicator').style.backgroundColor = ind.color;
+      document.getElementById('themeText').textContent = ind.text;
+    }
+
+    // ==========================================
+    // PREVIEW UPDATE
+    // ==========================================
+
+    function updatePreview() {
+      // Update text content
+      document.getElementById('previewBride').textContent = designerState.brideName || 'Bride';
+      document.getElementById('previewGroom').textContent = designerState.groomName || 'Groom';
+      document.getElementById('previewEvent').textContent = designerState.eventTitle;
+      document.getElementById('previewDateTime').textContent = 
+        (designerState.eventDate ? new Date(designerState.eventDate).toLocaleDateString('en-IN') : 'Date') + ' • ' + (designerState.eventTime || 'Time');
+      document.getElementById('previewVenue').textContent = designerState.venueName || 'Venue';
+      document.getElementById('previewDressCode').textContent = designerState.dressCode;
+      document.getElementById('previewBorder').textContent = designerState.borderStyle;
+      
+      // Update monogram
+      const monogramInput = designerState.monogramInitials.toUpperCase();
+      document.getElementById('monogramText').textContent = monogramInput || '&#x1F4BD;';
+      
+      // Generate QR code if live demo is on and QR link exists
+      if (designerState.showLiveDemo && document.getElementById('qrLink').value.trim()) {
+        generateQRCode(document.getElementById('qrLink').value.trim());
+      } else if (!designerState.showLiveDemo) {
+        // Clear QR when not in live demo mode
+        const qrCanvas = document.getElementById('qrCanvas');
+        if (qrCanvas && qrCanvas.parentElement) {
+          qrCanvas.parentElement.innerHTML = '';
+        }
+      }
+    }
+
+    // ==========================================
+    // QR CODE GENERATION
+    // ==========================================
+
+    function generateQRCode(text) {
+      const canvas = document.getElementById('qrCanvas');
+      if (!canvas) return;
+      
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      
+      qrcode.toCanvas(canvas, text, {
+        width: 200,
+        height: 200,
+        color: { dark: '#D4AF37', light: '#00000000' }
+      }, (error) => {
+        if (error) console.error('QR code error:', error);
+      });
+    }
+
+    // ==========================================
+    // PNG EXPORT
+    // ==========================================
+
+    async function exportPNG() {
+      const exportBtn = document.getElementById('downloadBtn');
+      const preview = document.getElementById('preview');
+      if (!preview) return;
+
+      exportBtn.disabled = true;
+      exportBtn.textContent = 'Exporting...';
+
+      try {
+        const canvas = await html2canvas(preview, {
+          scale: 4,
+          backgroundColor: '#00000000',
+          logging: false
+        });
+
+        const link = document.createElement('a');
+        link.download = `utsav-pass-invite-${Date.now()}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      } catch (e) {
+        console.error('Export error:', e);
+        alert('Export failed. Please try again.');
+      } finally {
+        exportBtn.disabled = false;
+        exportBtn.textContent = 'Download PNG';
+      }
+    }
+
+    // ==========================================
+    // WHATSAPP MESSAGE
+    // ==========================================
+
+    function copyWhatsAppMessage() {
+      const bride = designerState.brideName || 'Bride';
+      const groom = designerState.groomName || 'Groom';
+      const eventTitle = designerState.eventTitle;
+      const qrUrl = 'https://utsav-pass.com/pass/';
+      
+      const message = `Hello! You are cordially invited to ${bride} & ${groom}'s ${eventTitle} celebration. ${qrUrl}RSVP kindly.`;
+      
+      navigator.clipboard.writeText(message).then(() => {
+        alert('WhatsApp message copied to clipboard!');
+      }).catch(() => {
+        // Fallback for older browsers
+        const textArea = document.createElement('textarea');
+        textArea.value = message;
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textArea);
+        alert('WhatsApp message copied to clipboard!');
+      });
+    }
+
+    // ==========================================
+    // EVENT LISTENERS - DESIGNER STUDIO
+    // ==========================================
+
+    document.getElementById('brideName').addEventListener('input', (e) => {
+      designerState.brideName = e.target.value;
+      if (designerState.showLiveDemo) updatePreview();
+    });
+
+    document.getElementById('groomName').addEventListener('input', (e) => {
+      designerState.groomName = e.target.value;
+      if (designerState.showLiveDemo) updatePreview();
+    });
+
+    document.getElementById('eventTitle').addEventListener('change', (e) => {
+      designerState.eventTitle = e.target.value;
+      if (designerState.showLiveDemo) updatePreview();
+    });
+
+    document.getElementById('eventDate').addEventListener('input', (e) => {
+      designerState.eventDate = e.target.value;
+      if (designerState.showLiveDemo) updatePreview();
+    });
+
+    document.getElementById('eventTime').addEventListener('input', (e) => {
+      designerState.eventTime = e.target.value;
+      if (designerState.showLiveDemo) updatePreview();
+    });
+
+    document.getElementById('venueName').addEventListener('input', (e) => {
+      designerState.venueName = e.target.value;
+      if (designerState.showLiveDemo) updatePreview();
+    });
+
+    document.getElementById('venueLink').addEventListener('input', (e) => {
+      designerState.venueLink = e.target.value;
+      if (designerState.showLiveDemo) {
+        generateQRCode(e.target.value.trim() || '');
+        updatePreview();
+      }
+    });
+
+    document.getElementById('dressCode').addEventListener('input', (e) => {
+      designerState.dressCode = e.target.value;
+      if (designerState.showLiveDemo) updatePreview();
+    });
+
+    document.getElementById('monogramInitials').addEventListener('input', (e) => {
+      designerState.monogramInitials = e.target.value;
+      if (designerState.showLiveDemo) updatePreview();
+    });
+
+    document.getElementById('borderStyle').addEventListener('change', (e) => {
+      designerState.borderStyle = e.target.value;
+      if (designerState.showLiveDemo) updatePreview();
+    });
+
+    // Theme buttons
+    document.querySelectorAll('#themeBtns button').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        setTheme(e.target);
+      });
+    });
+
+    // Live demo checkbox
+    document.getElementById('liveDemo').addEventListener('change', (e) => {
+      designerState.showLiveDemo = e.target.checked;
+      if (!e.target.checked) {
+        // Clear QR when live demo is off
+        const qrCanvas = document.getElementById('qrCanvas');
+        if (qrCanvas && qrCanvas.parentElement) {
+          qrCanvas.parentElement.innerHTML = '';
+        }
+      }
+      updatePreview();
+    });
+
+    // Export button
+    document.getElementById('exportBtn').addEventListener('click', exportPNG);
+
+    // Download PNG button
+    document.getElementById('downloadBtn').addEventListener('click', exportPNG);
+
+    // WhatsApp button
+    document.querySelector('a[href*="whatsapp"]').addEventListener('click', copyWhatsAppMessage);
+
+    // ==========================================
+    // GUEST PASS MANAGER
+    // ==========================================
+
+    // Render guests list
+    function renderGuests() {
+      const guestsList = document.getElementById('guestsList');
+      if (!guestsList) return;
+      
+      guestsList.innerHTML = '';
+
+      guests.forEach((guest) => {
+        const guestDiv = document.createElement('div');
+        guestDiv.className = 'bg-opacity-80 backdrop-blur-lg bg-black/90 rounded-2xl p-6 border border-white/10';
+        guestDiv.innerHTML = `
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-3">
+              <div class="${guest.side === 'bride' ? 'w-8 h-8 rounded-full bg-royal-champagne-300' : 'w-8 h-8 rounded-full bg-emerald-500'}">
+                <span class="text-xs font-bold text-black">${guest.name.charAt(0)}</span>
+              </div>
+              <span class="text-white/80">${guest.name}</span>
+            </div>
+            
+            <div class="flex items-center gap-2">
+              <span class="text-white/60 text-xs">#${guest.passId.substring(0, 6)}</span>
+              <button 
+                class="p-2 bg-opacity-50 rounded hover:bg-royal-champagne-300/20 transition-colors"
+                onclick="checkInGuest('${guest.id}')"
+                title="Check-in"
+              >
+                <svg class="${guest.checkedIn ? 'text-emerald-400' : 'text-white/50'}" fill="none" viewBox="0 0 24 24" stroke-width="2">
+                  <path class="stroke-current" stroke="currentColor" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v10a2 2 0 01-2 2h-5m-3-3L13 7h-3m4 0h3m-3-3l3 3m-3-3-3 3m3-3h7m-7-3v7m-3-3v7m7-7v7"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-4 text-xs mb-4">
+            <div>
+              <span class="text-white/60 block">Dietary</span>
+              <span class="${guest.dietaryPreference === 'pure-veg' ? 'text-emerald-400' : guest.dietaryPreference === 'non-veg' ? 'text-rose-400' : 'text-amber-400'}">
+                ${guest.dietaryPreference}
+              </span>
+            </div>
+            <div>
+              <span class="text-white/60 block">Guest Count</span>
+              <span class="text-white/80">${guest.guestCount}</span>
+            </div>
+            <div>
+              <span class="text-white/60 block">RSVP</span>
+              <span class="${guest.rsvpStatus === 'confirmed' ? 'text-emerald-400' : guest.rsvpStatus === 'declined' ? 'text-rose-400' : 'text-amber-400'}">
+                ${guest.rsvpStatus}
+              </span>
+            </div>
+          </div>
+
+          <div class="flex gap-3 pt-4 pt-border border-t border-white/10">
+            <button 
+              onclick="downloadGuestPass('${guest.id}')"
+              class="flex-1 py-2 px-3 bg-opacity-50 rounded-lg hover:bg-royal-champagne-300/20 transition-colors text-white/60 text-xs"
+              title="Download VIP Pass PNG"
+            >
+              <svg class="w-4 h-4 mr-1" fill="none" viewBox="0 0 24 24" stroke-width="2">
+                <path stroke="currentColor" d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+              </svg>
+              Download
+            </button>
+            <button 
+              onclick="copyGuestWhatsApp('${guest.id}')"
+              class="flex-1 py-2 px-3 bg-royal-champagne-300/10 rounded-lg hover:bg-royal-champagne-300/20 transition-colors text-white/60 text-xs"
+              title="Copy WhatsApp Invite"
+            >
+              <svg class="w-4 h-4 mr-1" fill="none" viewBox="0 0 24 24" stroke-width="2">
+                <path stroke="currentColor" d="M8 12l-4-4m0 0l4-4m-4 4l4 4M12 20l8.997-8.997M11.09 11.09l-2.055-2.055M15 15l2.055-2.055M1 12s.7 1.2 1.2 1.6c.32.34.55.66.7 1.1.14.32.27.64.38.96M10.6 15.2a4.4 4.4 0 005.2 0M18.4 7.6a4.4 4.4 0 00-5.2 0M14.3 3.3a4.4 4.4 0 016.2 0M21 12c0 1.1-.2 2.2-.7 3.3a.5.5 0 10.6.8c-.14-.22-.28-.45-.43-.68M3 12a9 9 0 109-9 9.75 9.75 0 00-6.4 2.8l1.544-.838a.5.5 0 00-.18-.5L3 7V12Z"/>
+              </svg>
+              WhatsApp
+            </button>
+          </div>
+        `;
+        guestsList.appendChild(guestDiv);
+      });
+    }
+
+    // Check in guest
+    window.checkInGuest = function(guestId) {
+      const guest = guests.find(g => g.id === guestId);
+      if (guest) {
+        guest.checkedIn = !guest.checkedIn;
+        localStorage.setItem(GUESTS_KEY, JSON.stringify(guests));
+        renderGuests();
+      }
+    };
+
+    // Download guest pass PNG
+    window.downloadGuestPass = function(guestId) {
+      const guest = guests.find(g => g.id === guestId);
+      if (!guest) return;
+
+      const passElement = document.getElementById(`pass-${guest.id}`);
+      if (!passElement) return;
+
+      html2canvas(passElement, {
+        scale: 4,
+        backgroundColor: '#00000000',
+        logging: false
+      }).then((canvas) => {
+        const link = document.createElement('a');
+        link.download = `utsav-pass-vip-${guest.passId}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      }).catch((e) => {
+        console.error('PNG export error:', e);
+        alert('Export failed. Please try again.');
+      });
+    };
+
+    // Copy WhatsApp message for guest
+    window.copyGuestWhatsApp = function(guestId) {
+      const guest = guests.find(g => g.id === guestId);
+      if (!guest) return;
+
+      const bride = guests.find(g => g.side === 'bride')?.name || '';
+      const groom = guests.find(g => g.side === 'groom')?.name || '';
+      
+      const message = `Hello ${guest.name}! You are cordially invited to ${bride} & ${groom}'s wedding celebration. ${window.location.origin}/pass/${guest.passId}. RSVP kindly.`;
+      
+      navigator.clipboard.writeText(message).then(() => {
+        alert('WhatsApp message copied to clipboard!');
+      }).catch(() => {
+        const textArea = document.createElement('textarea');
+        textArea.value = message;
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textArea);
+        alert('WhatsApp message copied to clipboard!');
+      });
+    };
+
+    // Add new guest
+    document.getElementById('addGuestBtn').addEventListener('click', () => {
+      const name = document.getElementById('newGuestName').value.trim();
+      const phone = document.getElementById('newGuestPhone').value.trim();
+      const side = document.getElementById('newGuestSide').value;
+      const count = document.getElementById('newGuestCount').value;
+      const dietary = document.getElementById('newGuestDietary').value;
+
+      if (!name) return;
+
+      const passId = 'pass-' + Date.now();
+      const newGuest = {
+        id: 'g' + Date.now(),
+        name,
+        phone,
+        side,
+        guestCount: parseInt(count),
+        dietaryPreference: dietary,
+        rsvpStatus: 'pending',
+        checkedIn: false,
+        passId
+      };
+
+      guests.push(newGuest);
+      localStorage.setItem(GUESTS_KEY, JSON.stringify(guests));
+      renderGuests();
+
+      // Reset form
+      document.getElementById('newGuestName').value = '';
+      document.getElementById('newGuestPhone').value = '';
+    });
+
+    // ==========================================
+    // HOST GATEKEEPER
+    // ==========================================
+
+    function updateHostGatekeeper() {
+      const totalInvited = guests.length;
+      const confirmedGuests = guests.filter(g => g.rsvpStatus === 'confirmed').length;
+      const totalHeadcount = guests.reduce((sum, g) => sum + g.guestCount, 0);
+      const dietaryCounts = {
+        'pure-veg': guests.filter(g => g.dietaryPreference === 'pure-veg').length,
+        'non-veg': guests.filter(g => g.dietaryPreference === 'non-veg').length,
+        jain: guests.filter(g => g.dietaryPreference === 'jain').length,
+      };
+
+      document.getElementById('totalInvited').textContent = totalInvited;
+      document.getElementById('confirmedGuests').textContent = confirmedGuests;
+      document.getElementById('totalHeadcount').textContent = totalHeadcount;
+      document.getElementById('dietaryTotal').textContent = totalHeadcount;
+
+      // Update dietary progress bars
+      Object.keys(dietaryCounts).forEach(type => {
+        const count = dietaryCounts[type];
+        const percent = totalInvited > 0 ? (count / totalInvited) * 100 : 0;
+        const bar = document.querySelector(`div.bg-opacity-80.bg-black/90.rounded-xl.p-4.border.border-white/10:nth-child(${Object.keys(dietaryCounts).indexOf(type) + 1}) .div.w-full.h-1`);
+        // Simplified: find the bar and update width
+        const allBars = document.querySelectorAll('.host-gate .w-full.h-1.bg-opacity-50.bg-black/50.rounded-full.mt-2.overflow-hidden .h-full');
+        if (allBars[type]) {
+          allBars[type].style.width = percent + '%';
+        }
+      });
+
+      // Render check-in toggles
+      const checkInList = document.getElementById('checkInList');
+      if (checkInList) {
+        checkInList.innerHTML = '';
+        guests.forEach((guest) => {
+          const toggle = document.createElement('div');
+          toggle.className = 'flex items-center gap-3 py-2';
+          toggle.innerHTML = `
+            <div class="${guest.checkedIn ? 'w-8 h-8 rounded-full bg-emerald-500' : 'w-8 h-8 rounded bg-gray-700'}">
+              <span class="text-xs font-bold text-black">${guest.name.charAt(0)}</span>
+            </div>
+            <span class="text-white/80 flex-1">${guest.name}</span>
+            <label class="cursor-pointer py-1 px-3 rounded border border-white/10 hover:bg-royal-champagne-300/20 transition-colors">
+              <input 
+                type="checkbox" 
+                checked="${guest.checkedIn}" 
+                onchange="checkInGuest('${guest.id}')"
+                class="w-4 h-4 rounded bg-royal-champagne-300 border-2 border-black focus:outline-none focus:ring-2 focus:ring-royal-champagne-300 cursor-pointer"
+              />
+              <span class="text-sm">Check-in</span>
+            </label>
+          `;
+          checkInList.appendChild(toggle);
+        });
+      }
+    }
+
+    // ==========================================
+    // INITIALIZE
+    // ==========================================
+
+    // Initial preview update
+    updatePreview();
+    updateHostGatekeeper();
+
+    // Render initial guests
+    renderGuests();
+  </script>
+</body>
+</html>
